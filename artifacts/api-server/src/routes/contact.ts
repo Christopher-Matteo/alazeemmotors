@@ -6,7 +6,10 @@ import {
   SubmitContactResponse,
   ListInquiriesResponse,
 } from "@workspace/api-zod";
-import { sendOwnerSms, sendCustomerSms } from "../lib/sms";
+import {
+  sendWhatsAppMessage,
+  sendWhatsAppToCustomer,
+} from "../lib/whatsapp";
 
 const router: IRouter = Router();
 
@@ -21,9 +24,7 @@ function checkRateLimit(ip: string): boolean {
     rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
     return true;
   }
-  if (entry.count >= RATE_LIMIT) {
-    return false;
-  }
+  if (entry.count >= RATE_LIMIT) return false;
   entry.count++;
   return true;
 }
@@ -54,8 +55,12 @@ router.post("/contact", async (req, res): Promise<void> => {
 
   req.log.info({ id: inquiry.id, phone }, "New contact inquiry saved");
 
-  sendOwnerSms({ name, phone, bikeModel, service }).catch(() => {});
-  sendCustomerSms(phone).catch(() => {});
+  const ownerMsg = `🔔 *New Inquiry — Al Azeem Motors*\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n🏍️ Bike: ${bikeModel}\n🔧 Service: ${service}${message ? `\n💬 Message: ${message}` : ""}`;
+
+  const customerMsg = `✅ *Al Azeem Motors Workshop*\n\nThank you *${name}*! We received your inquiry for *${service}*. Our team will call you shortly at ${phone}.\n\n📍 1150, Platform Road, Dooravani Nagar, KR Puram, Bangalore – 560016\n📞 +91 7299113335`;
+
+  sendWhatsAppMessage(ownerMsg).catch(() => {});
+  sendWhatsAppToCustomer(phone, customerMsg).catch(() => {});
 
   res.json(
     SubmitContactResponse.parse({

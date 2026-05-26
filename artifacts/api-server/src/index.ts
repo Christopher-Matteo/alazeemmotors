@@ -1,5 +1,11 @@
 import app from "./app";
 import { logger } from "./lib/logger";
+import { initWhatsApp } from "./lib/whatsapp";
+
+// Start WhatsApp connection in background (non-blocking)
+initWhatsApp().catch((err) => {
+  logger.error({ err }, "Failed to initialise WhatsApp");
+});
 
 const rawPort = process.env["PORT"];
 
