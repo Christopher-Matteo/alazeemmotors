@@ -1,0 +1,50 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "kJmrEKTelZdtM20qLwBgc"
+uri = "file://artifacts/al-azeem-motors/src/assets/hero-bg.png"
+type = "image"
+title = "Dark motorcycle workshop with sparks"
+
+[[generated]]
+id = "o_jBI34f290C0K0ezJ2JY"
+uri = "file://artifacts/al-azeem-motors/src/assets/about-img.png"
+type = "image"
+title = "Mechanic working on motorcycle"
+
+[[generated]]
+id = "yJiiBWpPeN3BH2bzhAcnR"
+uri = "file://artifacts/al-azeem-motors/src/assets/gallery-1.png"
+type = "image"
+title = "Motorcycle engine close up"
+
+[[generated]]
+id = "yrS0KZYjasMK-3awKCuNJ"
+uri = "file://artifacts/al-azeem-motors/src/assets/gallery-2.png"
+type = "image"
+title = "Mechanic tools on bench"
+
+[[generated]]
+id = "CVmt3N48vwFLf5kGtGcLq"
+uri = "file://artifacts/al-azeem-motors/src/assets/gallery-3.png"
+type = "image"
+title = "Motorcycle wheel and brake"
+
+[[generated]]
+id = "Lmydkj3oV0I3Ge-NAjDjJ"
+uri = "file://artifacts/al-azeem-motors/src/assets/gallery-4.png"
+type = "image"
+title = "Mechanic working with wrench"
+
+[[generated]]
+id = "9HYC1HeG7A0oYrBiEGspS"
+uri = "file://artifacts/al-azeem-motors/src/assets/gallery-5.png"
+type = "image"
+title = "Motorcycle exhaust glowing"
+
+[[generated]]
+id = "13Zs-ru2eGaPqwHBHBN6t"
+uri = "file://artifacts/al-azeem-motors/src/assets/gallery-6.png"
+type = "image"
+title = "Motorcycle headlight in dark"
