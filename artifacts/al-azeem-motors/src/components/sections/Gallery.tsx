@@ -6,14 +6,12 @@ import gallery1 from '@/assets/gallery-1.png';
 import gallery2 from '@/assets/gallery-2.png';
 import gallery3 from '@/assets/gallery-3.png';
 import gallery4 from '@/assets/gallery-4.png';
-import gallery5 from '@/assets/gallery-5.png';
-import gallery6 from '@/assets/gallery-6.png';
 
 export default function Gallery() {
   const [selectedImg, setSelectedImg] = useState<string | null>(null);
 
   const images = [
-    gallery1, gallery2, gallery3, gallery4, gallery5, gallery6
+    gallery1, gallery2, gallery3, gallery4
   ];
 
   return (
